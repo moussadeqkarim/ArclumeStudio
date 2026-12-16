@@ -116,7 +116,7 @@ function card(p){
        v.hidden=false;v.play().catch(()=>{v.hidden=true});
      },140);};
    a.onpointerleave=()=>{clearTimeout(timer);if(v){v.pause();v.hidden=true}};
-   a.insertAdjacentHTML('beforeend','<span class="play">▶ Video</span>');
+   a.insertAdjacentHTML('beforeend','<span class="play"><i aria-hidden="true"></i>Video</span>');
  }
  const info=document.createElement('span');info.className='info';info.textContent=p.title+' · '+p.category[0];a.append(info);
  a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();openProject(p)}};

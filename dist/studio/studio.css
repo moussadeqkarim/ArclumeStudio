@@ -64,7 +64,7 @@ article>.large.storefront{width:100%;max-height:none;height:auto;aspect-ratio:au
 .villa strong{font:8.2cqw/.91 Georgia;letter-spacing:-.055em;top:23%;left:6%}
 .growth{background:#eee;color:#111}.growth strong{font-size:19cqw;top:5%;left:4%;font-weight:650}.growth small{font-size:4cqw;right:3%;top:3%;letter-spacing:0}
 .plip b{font-size:39cqw;left:14%;top:18%;transform:rotate(-17deg);color:#ffefd3}
-.card:has(.play) .info{background:linear-gradient(transparent,#000d)}.play{background:#090a0ebd;border-radius:3px;margin:8px;font-size:13px!important;padding:5px 8px!important}.info,.play{z-index:1;position:absolute;bottom:0;left:0;padding:14px;font-size:15px;color:white;text-shadow:0 1px 6px #000}
+.card:has(.play) .info{background:linear-gradient(transparent,#000d)}.play{display:flex;align-items:center;gap:7px;background:#090a0ebd;border:1px solid #ffffff40;border-radius:999px;margin:8px;font-size:13px!important;padding:7px 11px!important}.play i{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid currentColor}.info,.play{z-index:1;position:absolute;bottom:0;left:0;padding:14px;font-size:15px;color:white;text-shadow:0 1px 6px #000}
 .info{opacity:0;width:100%;background:linear-gradient(transparent,#000b);padding-top:40px;transition:opacity .25s}
 .card:is(:hover,:focus-visible) .info{opacity:1}
 .card:is(:hover,:focus-visible) .play{opacity:0}
