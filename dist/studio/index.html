@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio — Vorellia</title>
+<meta name="description" content="Explore Vorellia’s creative studio, from brand identities and Shopify storefronts to sports campaigns, motion and search strategy.">
+<link rel="canonical" href="https://vorellia.com/studio/">
+<meta property="og:title" content="Explore the studio — Vorellia">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vorellia.com/studio/">
+<meta property="og:image" content="https://vorellia.com/studio/media/pace.jpg">
+<meta name="theme-color" content="#090a0e">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="preload" href="fonts/dm.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="studio.css">
+<script defer src="../config.js"></script>
+<script type="module" src="studio.js"></script>
+<link rel="stylesheet" href="/showcase.css"><script defer src="/showcase.js"></script></head>
+<body>
+<a class="skip" href="#gallery">Skip to gallery</a>
+<header><a class="logo" href="/" aria-label="Vorellia home">vorellia</a>
+<nav><a href="#gallery" aria-current="page">Studio</a><a href="/#services">Services</a><a href="/#studio">About</a></nav>
+<a class="start" href="/#contact">Start a project ↗</a>
+<button id="menu" aria-haspopup="dialog" aria-controls="mobile">Menu <i></i></button></header>
+<dialog id="mobile" aria-label="Navigation"><button class="close">Close ×</button>
+<nav><a href="#gallery">Studio</a><a href="/#services">Services</a><a href="/#studio">About</a><a class="start" href="/#contact">Start a project ↗</a></nav></dialog>
+<main>
+<section class="hero" aria-label="Featured projects">
+<div id="deck" role="group" aria-roledescription="carousel" aria-label="Featured projects. Use arrow keys to browse."></div>
+<h1>Explore the studio</h1>
+<a class="start" href="/#contact">Start a project ↗</a>
+</section>
+<section id="gallery" aria-label="Studio projects">
+<div class="toolbar"><div id="filters" role="group" aria-label="Filter by service"></div>
+<label><select aria-label="Industry"></select></label></div>
+<p id="count" class="sr" role="status"></p>
+<div id="grid"></div>
+<div id="empty" hidden>No projects match both filters. <button>Show all projects</button></div>
+</section></main>
+<footer><a href="mailto:hello@vorellia.com">hello@vorellia.com</a><a href="../privacy.html">Privacy</a><a href="#">Back to top ↑</a></footer>
+<dialog id="project" aria-labelledby="title"><button class="close" aria-label="Close project" autofocus>×</button><article></article></dialog>
+</body></html>

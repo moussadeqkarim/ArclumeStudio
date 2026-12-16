@@ -1,0 +1,59 @@
+html{scroll-padding-top:90px}
+body:not(.portfolio-home):has(.dock){padding-top:85px}
+body header.dock{
+ position:fixed;inset:16px auto auto 50%;transform:translateX(-50%);width:max-content;
+ height:56px;padding:5px 5px 5px 20px;display:flex;align-items:center;gap:18px;
+ background:#202021f5;color:white;border:1px solid #ffffff20;border-radius:32px;z-index:90;
+ box-shadow:0 5px 26px #0002;font-size:14px;white-space:nowrap
+}
+.dock .wordmark,.dock .logo{color:white;font-size:25px;letter-spacing:-.075em;font-weight:750}
+.dock small,.dock .nav-contact span,.dock nav>a:after{display:none}
+body header.dock nav{position:static;transform:none;gap:0;font-size:14px}
+body .dock nav a:not(.nav-contact){color:white;padding:12px 11px;border-radius:24px}
+body .dock nav a:not(.nav-contact):hover{background:#444}
+body .dock .nav-contact,body .dock .start,.universe a{
+ background:#ffdf47;color:#101010;border:0;border-radius:28px;padding:14px 19px;font-size:14px
+}
+.showcase,.universe{background:#080808;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.showcase{min-height:100svh;padding:105px 0 42px;gap:4vh;background:radial-gradient(ellipse at 50% 42%,#35302b,#0a0909 64%,#080808)}
+.fan{display:block;width:min(89vw,148svh,1510px);aspect-ratio:2.6;position:relative}
+.fan img{position:absolute;left:36%;top:0;width:28%;height:100%;object-fit:cover;border-radius:6%;box-shadow:0 8px 36px #0006;transition:transform .65s}
+.fan img:nth-child(1){transform:translateX(-119%) rotate(-9deg) scale(.69)}
+.fan img:nth-child(2){transform:translateX(-66%) rotate(-5deg) scale(.85);z-index:1}
+.fan img:nth-child(3){z-index:2}
+.fan img:nth-child(4){transform:translateX(66%) rotate(5deg) scale(.85);z-index:1}
+.fan img:nth-child(5){transform:translateX(119%) rotate(9deg) scale(.69)}
+.showcase h1,.universe h2,.universe p{font-size:clamp(36px,5.1vw,96px);letter-spacing:-.065em;font-weight:500;line-height:1.03;margin:0}
+.showcase em,.universe p{color:#bbb6b1;font-style:normal}
+.choices{display:flex;gap:4px}
+.choices button,.orbit-toggle,.universe button{background:#242426;color:white;border-radius:28px;padding:13px 17px;font-size:14px;min-height:44px}
+.choices button[aria-pressed=true],.choices button:hover,.universe button:hover{background:white;color:black}
+.universe{height:110svh;min-height:560px}
+.orbit{position:absolute;inset:0;container-type:size;pointer-events:none}
+.orbit img{position:absolute;left:50%;top:50%;width:min(17cqw,29cqh);aspect-ratio:1.23;object-fit:cover;border-radius:7%;box-shadow:0 6px 18px #0005}
+.universe div+div{position:relative}
+.universe p{font-size:clamp(19px,2.9vw,62px);margin:6px 0 28px}
+.universe a{display:inline-block;margin-right:6px}
+.orbit-toggle{position:fixed;bottom:16px;right:16px;font-size:12px;z-index:3}
+body:has(.universe) main{position:relative}
+@media(max-width:1100px){
+ body header.dock{width:calc(100% - 28px);max-width:560px;justify-content:space-between;padding-right:18px}
+ body header.dock nav,body header.dock .start{display:none}
+ body header.dock :is(.menu-toggle,#menu){display:flex;color:white;background:transparent;align-items:center;gap:10px;min-height:44px}
+ body header.dock nav.is-open{display:flex;position:absolute;inset:62px 0 auto;flex-direction:column;align-items:stretch;background:#202021;padding:14px;max-height:75svh;overflow:auto;border-radius:24px}
+ body header.dock nav.is-open a{font-size:17px;min-height:44px}
+ #mobile nav{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(18px,4svh,32px);gap:2svh;overflow:auto;padding:44px 12px}
+ #mobile[open]{display:block}
+}
+@media(max-width:700px){
+ .showcase{padding:110px 0 90px;gap:5vh}
+ .fan{width:133vw;aspect-ratio:2}
+ .fan img{width:34%;left:33%}
+ .showcase h1{font-size:12vw}.showcase em{display:block}
+ .choices button{padding:11px 13px}
+ .orbit img{width:24cqw;aspect-ratio:.87}
+ .universe{height:95svh}.universe h2{font-size:8vw}.universe p{font-size:4.5vw}
+ .universe a,.universe button{font-size:13px;padding:13px}
+}
+@media(max-height:650px){.showcase{padding-bottom:80px}}
+

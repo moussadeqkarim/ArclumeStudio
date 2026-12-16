@@ -15,24 +15,40 @@
   <link rel="stylesheet" href="editorial.css?v=1">
   <link rel="stylesheet" href="reference-gallery.css?v=1">
   <script src="editorial.js?v=1" defer></script>
-</head>
+<link rel="stylesheet" href="/showcase.css"><script defer src="/showcase.js"></script></head>
 <body class="portfolio-home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="header">
     <a class="wordmark" href="#" aria-label="Vorellia home">vorellia<small>CREATIVE STUDIO</small></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button>
-    <nav id="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="client-work.html">Client Work</a><a href="#services">Services</a><a href="#studio">About</a><button class="nav-contact" data-schedule>Let’s talk <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></nav>
+    <nav id="main-nav" aria-label="Main navigation"><a href="/studio/">Studio</a><a href="#work">Work</a><a href="client-work.html">Client Work</a><a href="#services">Services</a><a href="#studio">About</a><button class="nav-contact" data-schedule>Let’s talk <span aria-hidden="true"><svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></nav>
   </header>
 
   <main id="main">
-    <section class="opening reference-opening page-gutter" aria-labelledby="hero-title">
-      <div class="opening-top"><p>Independent creative studio</p><p>Strategy. Design. Motion.</p></div>
-      <div class="reference-hero">
-        <div class="reference-hero-copy"><h1 id="hero-title">Ideas that<br>move people.</h1><p>Immersive websites, cinematic ads and brand campaigns. From the first idea to the final experience.</p><div class="hero-actions"><a class="solid-action" href="#work">Explore the gallery <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="quiet-action" type="button" data-schedule>Book a discovery call <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-        <figure class="reference-hero-image"><img src="assets/references/cloud-footwear-1581.jpg" srcset="assets/references/cloud-footwear-640.jpg 640w, assets/references/cloud-footwear-960.jpg 960w, assets/references/cloud-footwear-1581.jpg 1581w" sizes="(max-width:760px) 90vw, 51vw" alt="Pink sneaker floating above soft pink clouds beneath a blue sky and CLOUD headline" width="1581" height="995" fetchpriority="high" decoding="async"><figcaption>Footwear / Visual reference</figcaption></figure>
-      </div>
-      <div class="capability-nav" aria-label="Explore our capabilities"><a href="#web-development">Immersive websites</a><a href="#cinematic-advertising">Cinematic advertising</a><a href="#brand-direction">Brand campaigns</a><span>One creative partner.</span></div>
+    <section class="showcase" aria-labelledby="hero-title">
+      <a class="fan" href="/studio/" aria-label="Explore the studio">
+        <img alt="" src="studio/media/flower-480.webp">
+        <img alt="" src="studio/media/auto-480.webp">
+        <img alt="" src="studio/media/fashion.webp">
+        <img alt="" src="studio/media/audio-480.webp">
+        <img alt="" src="studio/media/pace-480.webp">
+      </a>
+      <h1 id="hero-title">Ideas that <em>move people.</em></h1>
+      <div class="choices"><button data-category="all" aria-pressed="true">All</button><button data-category="shopify" aria-pressed="false">Shopify</button><button data-category="ads" aria-pressed="false">Ads</button><button data-category="branding" aria-pressed="false">Branding</button></div>
     </section>
+    <section class="universe">
+      <div class="orbit" aria-hidden="true"></div>
+      <div><h2>Vorellia Studio</h2><p>Web, film and brand campaigns</p>
+      <a href="/studio/">Explore the studio ↗</a><button data-schedule>Book a call</button></div>
+    </section>
+    <button class="orbit-toggle">Pause motion</button>
+
+
+
+
+
+      <div class="capability-nav" aria-label="Explore our capabilities"><a href="#web-development">Immersive websites</a><a href="#cinematic-advertising">Cinematic advertising</a><a href="#brand-direction">Brand campaigns</a><span>One creative partner.</span></div>
+
 
     <section class="selected-work reference-work page-gutter" id="work" aria-labelledby="work-title">
       <div class="work-heading"><div><p class="section-kicker">Creative possibilities</p><h2 id="work-title">Different worlds.<br>A clear point of view.</h2></div><p>Product-led visual directions.<br>From expressive to understated.</p></div>
