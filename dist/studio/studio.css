@@ -34,10 +34,15 @@ label:after{content:'';position:absolute;right:3px;top:40%;width:.43em;height:.4
 select{appearance:none;field-sizing:content;min-height:44px;padding-right:1.22em;text-align:right}
 option{background:#090a0e}
 #grid{padding:0 4px;display:grid;gap:var(--gap)}
-.posters{display:grid;gap:var(--gap);grid-template-columns:repeat(5,minmax(0,1fr))}
+.posters,.storefronts{display:flex;flex-wrap:wrap;gap:var(--gap)}
+/* Share leftover space within each row while keeping the full artwork visible. */
+:is(.posters,.storefronts) .card{
+  flex-basis:calc((100% + var(--gap)) / var(--columns) - var(--gap));
+}
+.posters{--columns:5}
 .posters .card{aspect-ratio:3/4}
 .posters .card:hover img,.card:hover .storefront img{transform:none}
-.storefronts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.storefronts{--columns:3}
 .storefronts .card{aspect-ratio:2/3}
 .related .card:has(.storefront){height:auto;aspect-ratio:2/3;max-width:50%}
 article>.large.storefront{width:100%;max-height:none;height:auto;aspect-ratio:auto;overflow-x:auto}
@@ -45,10 +50,10 @@ article>.large.storefront{width:100%;max-height:none;height:auto;aspect-ratio:au
 .art.large.storefront.enlarged img{width:165%;max-width:none}
 .preview-bar{display:flex;align-items:center;justify-content:space-between;padding:0 76px 0 16px;min-height:72px;font-size:clamp(13px,1.4vw,18px);gap:8px}
 .preview-bar button{min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1000px){.storefronts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.storefronts{--columns:2}}
 @media(max-width:700px){.art.large.storefront.enlarged img{width:220%}}
-@media(max-width:1000px){.posters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.posters{--columns:3}}
+@media(max-width:700px){.posters{--columns:2}}
 .row{margin:auto;display:flex;gap:var(--gap);width:100%}
 .card,.art{position:relative;overflow:hidden;display:block;background:#18191d}
 .card{flex:1 1 0;min-width:0;animation:enter .35s ease-out}

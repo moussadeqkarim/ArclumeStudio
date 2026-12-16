@@ -7,6 +7,27 @@
   const categories = links.map(([label, key]) =>
     '<a href="/studio/?category='+key+'#gallery">'+label+'</a>').join('');
   nav.insertAdjacentHTML('afterbegin', categories);
+  const desktop = matchMedia('(min-width:1101px)');
+  function highlight(link) {
+    if (!desktop.matches || !link) {
+      nav.classList.remove('tracking', 'sliding');
+      return;
+    }
+    nav.classList.toggle('sliding', nav.classList.contains('tracking'));
+    nav.style.setProperty('--pill-left', link.offsetLeft + 'px');
+    nav.style.setProperty('--pill-width', link.offsetWidth + 'px');
+    nav.classList.add('tracking');
+  }
+  function followMenu() {
+    const item = 'a:not(.nav-contact)';
+    highlight(nav.querySelector(item + ':hover') || nav.querySelector(item + ':focus-visible'));
+  }
+  nav.addEventListener('pointerover', followMenu);
+  nav.addEventListener('pointerleave', () => highlight(nav.querySelector('a:not(.nav-contact):focus-visible')));
+  nav.addEventListener('focusin', followMenu);
+  nav.addEventListener('focusout', () => requestAnimationFrame(followMenu));
+  window.addEventListener('resize', followMenu);
+  document.fonts.ready.then(followMenu);
   if (studio) {
     document.querySelector('#mobile nav').insertAdjacentHTML('afterbegin', categories);
   } else {

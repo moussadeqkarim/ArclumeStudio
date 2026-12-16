@@ -105,7 +105,7 @@ function clearMedia(root){
 function card(p){
  const a=document.createElement('a');a.href=route(p);a.className='card';
  a.setAttribute('aria-label',p.title+' — '+p.category.join(', '));
- a.style.flexGrow=p.ratio;
+ if(!p.shopTheme && !p.printAd) a.style.flexGrow=p.ratio;
  a.append(artwork(p));
  if(p.mediaType==='video'){
    let v,timer;
