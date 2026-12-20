@@ -10,6 +10,7 @@
   const desktop = matchMedia('(min-width:1101px)');
   const menuMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let menuFrame = 0;
+  let hideTimer = 0;
   let previousTime = 0;
   let left = 0, right = 0, targetLeft = 0, targetRight = 0;
   let direction = 1;
@@ -23,8 +24,8 @@
     const elapsed = Math.min(32, now - previousTime);
     previousTime = now;
     // The leading edge responds immediately. The trailing edge catches up.
-    const fast = 1 - Math.exp(-elapsed / 44);
-    const slow = 1 - Math.exp(-elapsed / 105);
+    const fast = 1 - Math.exp(-elapsed / 20);
+    const slow = 1 - Math.exp(-elapsed / 170);
     left += (targetLeft - left) * (direction < 0 ? fast : slow);
     right += (targetRight - right) * (direction > 0 ? fast : slow);
     const settled = Math.abs(left - targetLeft) < .15 && Math.abs(right - targetRight) < .15;
@@ -37,10 +38,18 @@
   }
 
   function highlight(link) {
-    if (!desktop.matches || !link) {
+    clearTimeout(hideTimer);
+    if (!desktop.matches) {
       cancelAnimationFrame(menuFrame);
       menuFrame = 0;
       nav.classList.remove('tracking');
+      return;
+    }
+    if (!link) {
+      // Keep the current position through brief pointer gaps and rapid re-entry.
+      hideTimer = setTimeout(() => {
+        nav.classList.remove('tracking');
+      }, 180);
       return;
     }
     const nextLeft = link.offsetLeft;
@@ -66,7 +75,11 @@
     const item = 'a:not(.nav-contact)';
     highlight(nav.querySelector(item + ':hover') || nav.querySelector(item + ':focus-visible'));
   }
-  nav.addEventListener('pointerover', followMenu);
+  nav.addEventListener('pointermove', event => {
+    const link = event.target.closest('a:not(.nav-contact)');
+    if (link && nav.contains(link)) highlight(link);
+    else highlight(null);
+  });
   nav.addEventListener('pointerleave', () => highlight(nav.querySelector('a:not(.nav-contact):focus-visible')));
   nav.addEventListener('focusin', followMenu);
   nav.addEventListener('focusout', () => requestAnimationFrame(followMenu));
