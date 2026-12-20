@@ -18,13 +18,7 @@ body .dock nav a:not(.nav-contact){color:white;padding:12px 11px;border-radius:2
    background:white;border-radius:24px;opacity:0;pointer-events:none;
  }
  .dock nav.tracking::before{opacity:1}
- .dock nav.sliding::before{
-   transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s ease;
- }
  body .dock nav a:not(.nav-contact){position:relative;mix-blend-mode:difference}
-}
-@media(prefers-reduced-motion:reduce){
- .dock nav.sliding::before{transition:none}
 }
 body .dock .nav-contact,body .dock .start,.universe a{
  background:#ffdf47;color:#101010;border:0;border-radius:28px;padding:14px 19px;font-size:14px

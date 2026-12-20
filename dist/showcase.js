@@ -8,14 +8,58 @@
     '<a href="/studio/?category='+key+'#gallery">'+label+'</a>').join('');
   nav.insertAdjacentHTML('afterbegin', categories);
   const desktop = matchMedia('(min-width:1101px)');
+  const menuMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let menuFrame = 0;
+  let previousTime = 0;
+  let left = 0, right = 0, targetLeft = 0, targetRight = 0;
+  let direction = 1;
+
+  function drawHighlight() {
+    nav.style.setProperty('--pill-left', left + 'px');
+    nav.style.setProperty('--pill-width', Math.max(0, right - left) + 'px');
+  }
+
+  function animateHighlight(now) {
+    const elapsed = Math.min(32, now - previousTime);
+    previousTime = now;
+    // The leading edge responds immediately. The trailing edge catches up.
+    const fast = 1 - Math.exp(-elapsed / 44);
+    const slow = 1 - Math.exp(-elapsed / 105);
+    left += (targetLeft - left) * (direction < 0 ? fast : slow);
+    right += (targetRight - right) * (direction > 0 ? fast : slow);
+    const settled = Math.abs(left - targetLeft) < .15 && Math.abs(right - targetRight) < .15;
+    if (settled) {
+      left = targetLeft;
+      right = targetRight;
+    }
+    drawHighlight();
+    menuFrame = settled ? 0 : requestAnimationFrame(animateHighlight);
+  }
+
   function highlight(link) {
     if (!desktop.matches || !link) {
-      nav.classList.remove('tracking', 'sliding');
+      cancelAnimationFrame(menuFrame);
+      menuFrame = 0;
+      nav.classList.remove('tracking');
       return;
     }
-    nav.classList.toggle('sliding', nav.classList.contains('tracking'));
-    nav.style.setProperty('--pill-left', link.offsetLeft + 'px');
-    nav.style.setProperty('--pill-width', link.offsetWidth + 'px');
+    const nextLeft = link.offsetLeft;
+    const nextRight = nextLeft + link.offsetWidth;
+    if (nextLeft !== targetLeft || nextRight !== targetRight) {
+      direction = nextLeft + nextRight >= left + right ? 1 : -1;
+    }
+    targetLeft = nextLeft;
+    targetRight = nextRight;
+    if (!nav.classList.contains('tracking') || menuMotion.matches) {
+      cancelAnimationFrame(menuFrame);
+      menuFrame = 0;
+      left = targetLeft;
+      right = targetRight;
+      drawHighlight();
+    } else if (!menuFrame) {
+      previousTime = performance.now();
+      menuFrame = requestAnimationFrame(animateHighlight);
+    }
     nav.classList.add('tracking');
   }
   function followMenu() {
@@ -27,6 +71,7 @@
   nav.addEventListener('focusin', followMenu);
   nav.addEventListener('focusout', () => requestAnimationFrame(followMenu));
   window.addEventListener('resize', followMenu);
+  menuMotion.addEventListener('change', followMenu);
   document.fonts.ready.then(followMenu);
   if (studio) {
     document.querySelector('#mobile nav').insertAdjacentHTML('afterbegin', categories);
